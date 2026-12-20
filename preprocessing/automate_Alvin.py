@@ -4,6 +4,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent   # folder preprocessing/
+ROOT_DIR = BASE_DIR.parent                   # root repo
 
 def load_and_clean(csv_data):
     df = pd.read_csv(csv_data)
@@ -52,12 +57,12 @@ def run_preprocess(csv_path):
     test_final["Exam_Score"] = y_test.values
 
     print(X_train)
-    train_final.to_csv("train_preprocessing.csv", index=False)
-    test_final.to_csv("test_preprocessing.csv", index=False)
+    train_final.to_csv(BASE_DIR / "train_preprocessing.csv", index=False)
+    test_final.to_csv(BASE_DIR / "test_preprocessing.csv", index=False)
 
 if __name__ == "__main__":
     run_preprocess(
-        csv_path="../StudentPerformanceFactors_raw.csv",
+        csv_path=ROOT_DIR / "StudentPerformanceFactors_raw.csv",
     )
     
 
